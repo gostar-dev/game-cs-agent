@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상담봇 운영 화면</title>
+<style>
+  :root { --ac:#2f7d4f; --bg:#f6f7f4; --line:#e2e5df; --ink:#1f2a22; --sub:#6b766d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 18px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { font-size:17px; margin:0; } header a { margin-left:auto; color:var(--sub); font-size:13px; }
+  main { max-width:1100px; margin:0 auto; padding:18px 16px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .kpi b { display:block; font-size:22px; } .kpi span { font-size:12px; color:var(--sub); }
+  h2 { font-size:15px; margin:22px 0 8px; }
+  .wrap { overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f1f3ef; white-space:nowrap; } td { word-break:keep-all; }
+</style>
+</head>
+<body>
+<header><h1>상담봇 운영 화면</h1><a href="/">채팅으로</a></header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <h2>처리 결과 분포</h2><div class="wrap"><table id="res"></table></div>
+  <h2>도구 사용</h2><div class="wrap"><table id="tools"></table></div>
+  <h2>접수된 티켓</h2><div class="wrap"><table id="tickets"></table></div>
+  <h2>최근 대화 30건</h2><div class="wrap"><table id="recent"></table></div>
+</main>
+<script>
+  const RES = { answered:'답변 완료', regrant_requested:'재지급 접수', escalated:'상담원 연결', needs_more_info:'추가 정보 요청', refused:'처리 불가', error:'오류' };
+  function table(el, head, rows) {
+    el.textContent = '';
+    const tr = el.insertRow(); for (const h of head) { const th = document.createElement('th'); th.textContent = h; tr.appendChild(th); }
+    for (const r of rows) { const row = el.insertRow(); for (const c of r) row.insertCell().textContent = c ?? ''; }
+  }
+  async function load() {
+    const m = await (await fetch('/api/metrics')).json();
+    const k = [['대화 턴', m.turns], ['세션', m.sessions], ['상담원 연결률', (m.escalation_rate * 100).toFixed(1) + '%'],
+      ['도구 호출 / 실패', m.tool_calls + ' / ' + m.tool_errors], ['응답 시간 p50 / p90', m.latency_p50_s.toFixed(1) + 's / ' + m.latency_p90_s.toFixed(1) + 's'],
+      ['턴당 비용', '$' + m.cost_per_turn_usd.toFixed(4)], ['형식 오류', m.format_errors]];
+    const box = document.getElementById('kpis'); box.textContent = '';
+    for (const [label, v] of k) { const d = document.createElement('div'); d.className = 'kpi'; const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = label; d.append(b, s); box.appendChild(d); }
+    table(document.getElementById('res'), ['처리 결과', '건수'], Object.entries(m.resolution).map(([r, n]) => [RES[r] || r, n]));
+    table(document.getElementById('tools'), ['도구', '호출 수'], Object.entries(m.tool_usage));
+    table(document.getElementById('recent'), ['시각', '계정', '문의', '답변', '결과', '도구', '응답(초)'],
+      m.recent.map(r => [r.ts.slice(5, 16).replace('T', ' '), r.user_id, r.message, r.reply, RES[r.resolution] || r.resolution, r.tools.join(', '), r.latency_s.toFixed(1)]));
+    const t = await (await fetch('/api/tickets')).json();
+    table(document.getElementById('tickets'), ['티켓', '종류', '계정', '주문', '분류', '요약'],
+      t.map(x => [x.ticket_id, x.kind === 'regrant' ? '재지급' : '상담원', x.user_id, x.order_id, x.category, x.summary]));
+  }
+  load(); setInterval(load, 10000);
+</script>
+</body>
+</html>

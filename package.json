@@ -1,0 +1,27 @@
+{
+  "name": "game-cs-agent",
+  "version": "1.0.0",
+  "description": "게임 고객센터 AI 상담봇과 LLM 답변 품질 평가 시스템 (Claude API)",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "eval": "node --env-file-if-exists=.env eval/run-eval.mjs --concurrency 1 --model gemma4:12b",
+    "report": "node eval/build-report-lite.mjs eval/runs/support",
+    "eval:approve": "node --env-file-if-exists=.env eval/run-eval.mjs --approve-harness --concurrency 1 --model gemma4:12b --variant baseline",
+    "try": "node scripts/try.ts"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

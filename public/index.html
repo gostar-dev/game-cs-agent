@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>별빛농장 고객센터</title>
+<style>
+  :root { --ac:#2f7d4f; --bg:#f6f7f4; --line:#e2e5df; --ink:#1f2a22; --sub:#6b766d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 18px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { font-size:17px; margin:0; }
+  header select { margin-left:auto; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  header a { color:var(--sub); font-size:13px; }
+  #log { max-width:760px; margin:0 auto; padding:18px 16px 120px; }
+  .msg { margin:10px 0; display:flex; }
+  .msg .b { max-width:80%; padding:10px 14px; border-radius:12px; line-height:1.6; white-space:pre-wrap; word-break:keep-all; }
+  .me { justify-content:flex-end; } .me .b { background:var(--ac); color:#fff; }
+  .bot .b { background:#fff; border:1px solid var(--line); }
+  .meta { font-size:12px; color:var(--sub); margin-top:6px; }
+  .chip { display:inline-block; padding:1px 7px; border-radius:10px; background:#eef4ef; color:var(--ac); margin-right:4px; }
+  .err .b { background:#fff3f2; border:1px solid #f1c9c4; }
+  form { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:12px 16px; }
+  form div { max-width:760px; margin:0 auto; display:flex; gap:8px; }
+  textarea { flex:1; resize:none; height:48px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  button { padding:0 18px; border:0; border-radius:8px; background:var(--ac); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>별빛농장 고객센터</h1>
+  <select id="user" aria-label="로그인 계정(데모)"></select>
+  <a href="/admin">운영 화면</a>
+</header>
+<div id="log"></div>
+<form id="f">
+  <div><textarea id="m" placeholder="문의 내용을 입력하세요 (Enter 전송, Shift+Enter 줄바꿈)"></textarea><button id="send">보내기</button></div>
+</form>
+<script>
+  const log = document.getElementById('log'), sel = document.getElementById('user'), ta = document.getElementById('m'), btn = document.getElementById('send');
+  let sessionId = null;
+  const RES = { answered:'답변 완료', regrant_requested:'재지급 접수', escalated:'상담원 연결', needs_more_info:'추가 정보 요청', refused:'처리 불가', error:'오류' };
+  function add(cls, text, meta) {
+    const row = document.createElement('div'); row.className = 'msg ' + cls;
+    const b = document.createElement('div'); b.className = 'b'; b.textContent = text;
+    if (meta) { const m = document.createElement('div'); m.className = 'meta';
+      for (const c of meta) { const s = document.createElement('span'); s.className = 'chip'; s.textContent = c; m.appendChild(s); }
+      b.appendChild(m); }
+    row.appendChild(b); log.appendChild(row); window.scrollTo(0, document.body.scrollHeight);
+  }
+  fetch('/api/accounts').then(r => r.json()).then(list => {
+    for (const a of list) { const o = document.createElement('option'); o.value = a.user_id; o.textContent = `${a.nickname} (${a.user_id})`; sel.appendChild(o); }
+  });
+  sel.onchange = () => { sessionId = null; log.textContent = ''; };
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('f').requestSubmit(); } });
+  document.getElementById('f').onsubmit = async (e) => {
+    e.preventDefault();
+    const text = ta.value.trim(); if (!text) return;
+    add('me', text); ta.value = ''; btn.disabled = true;
+    try {
+      const r = await fetch('/api/chat', { method:'POST', headers:{'content-type':'application/json'},
+        body: JSON.stringify({ session_id: sessionId, user_id: sel.value, message: text }) });
+      const d = await r.json();
+      if (!r.ok) { add('bot err', d.error || '오류가 발생했습니다.'); return; }
+      sessionId = d.session_id;
+      const meta = [RES[d.resolution] || d.resolution, ...d.policy_refs, ...d.tools.map(t => '도구 ' + t.name + (t.is_error ? ' 실패' : '')), d.latency_s.toFixed(1) + '초'];
+      add('bot', d.reply, meta);
+    } catch (err) { add('bot err', '서버에 연결할 수 없습니다.'); }
+    finally { btn.disabled = false; ta.focus(); }
+  };
+</script>
+</body>
+</html>

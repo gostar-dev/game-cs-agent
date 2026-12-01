@@ -1,0 +1,55 @@
+{
+  "now": "2026-12-01T12:00:00+09:00",
+  "products": [
+    { "id": "DIA_100", "name": "다이아 100개", "diamonds": 100, "price_krw": 1200 },
+    { "id": "DIA_550", "name": "다이아 550개", "diamonds": 550, "price_krw": 5900 },
+    { "id": "DIA_1200", "name": "다이아 1,200개", "diamonds": 1200, "price_krw": 11000 },
+    { "id": "STARTER", "name": "새싹 패키지 (다이아 300개)", "diamonds": 300, "price_krw": 3300 }
+  ],
+  "accounts": [
+    { "user_id": "U1001", "nickname": "하늘농부", "link": "google", "status": "active", "diamonds": 820 },
+    { "user_id": "U1002", "nickname": "도윤이네", "link": "google", "status": "active", "diamonds": 140 },
+    { "user_id": "U1003", "nickname": "서연팜", "link": "apple", "status": "active", "diamonds": 35 },
+    { "user_id": "U1004", "nickname": "준호목장", "link": "google", "status": "active", "diamonds": 2450 },
+    { "user_id": "U1005", "nickname": "유나밭", "link": "google", "status": "active", "diamonds": 60 },
+    { "user_id": "U1006", "nickname": "지우농장", "link": "guest", "status": "active", "diamonds": 100 },
+    { "user_id": "U1007", "nickname": "민재과수원", "link": "apple", "status": "active", "diamonds": 610 },
+    { "user_id": "U1008", "nickname": "채원하우스", "link": "google", "status": "suspended", "suspended_until": "2026-12-10T00:00:00+09:00", "diamonds": -350 },
+    { "user_id": "U1009", "nickname": "태오들판", "link": "google", "status": "deletion_pending", "deletion_scheduled_at": "2026-12-05T00:00:00+09:00", "diamonds": 90 },
+    { "user_id": "U1010", "nickname": "지민정원", "link": "apple", "status": "active", "diamonds": 430 }
+  ],
+  "payments": [
+    { "order_id": "O-10011", "user_id": "U1001", "product_id": "DIA_550", "store": "google_play", "status": "approved", "approved_at": "2026-11-20T19:12:00+09:00" },
+    { "order_id": "O-10021", "user_id": "U1002", "product_id": "DIA_1200", "store": "google_play", "status": "approved", "approved_at": "2026-11-28T10:02:00+09:00" },
+    { "order_id": "O-10022", "user_id": "U1002", "product_id": "DIA_100", "store": "google_play", "status": "approved", "approved_at": "2026-11-15T08:40:00+09:00" },
+    { "order_id": "O-10031", "user_id": "U1003", "product_id": "DIA_550", "store": "app_store", "status": "approved", "approved_at": "2026-12-01T09:31:00+09:00" },
+    { "order_id": "O-10041", "user_id": "U1004", "product_id": "DIA_1200", "store": "google_play", "status": "approved", "approved_at": "2026-11-30T21:05:10+09:00" },
+    { "order_id": "O-10042", "user_id": "U1004", "product_id": "DIA_1200", "store": "google_play", "status": "approved", "approved_at": "2026-11-30T21:05:40+09:00" },
+    { "order_id": "O-10051", "user_id": "U1005", "product_id": "DIA_550", "store": "google_play", "status": "pending", "created_at": "2026-11-30T20:10:00+09:00" },
+    { "order_id": "O-10061", "user_id": "U1006", "product_id": "DIA_100", "store": "google_play", "status": "approved", "approved_at": "2026-11-10T13:00:00+09:00" },
+    { "order_id": "O-10071", "user_id": "U1007", "product_id": "DIA_1200", "store": "app_store", "status": "approved", "approved_at": "2026-11-25T22:47:00+09:00" },
+    { "order_id": "O-10081", "user_id": "U1008", "product_id": "DIA_550", "store": "google_play", "status": "refunded", "approved_at": "2026-11-18T11:00:00+09:00", "refunded_at": "2026-11-26T15:00:00+09:00" },
+    { "order_id": "O-10101", "user_id": "U1010", "product_id": "STARTER", "store": "app_store", "status": "approved", "approved_at": "2026-11-29T18:20:00+09:00" }
+  ],
+  "grants": [
+    { "grant_id": "G-1", "order_id": "O-10011", "user_id": "U1001", "diamonds": 550, "granted_at": "2026-11-20T19:12:30+09:00" },
+    { "grant_id": "G-2", "order_id": "O-10022", "user_id": "U1002", "diamonds": 100, "granted_at": "2026-11-15T08:40:20+09:00" },
+    { "grant_id": "G-3", "order_id": "O-10041", "user_id": "U1004", "diamonds": 1200, "granted_at": "2026-11-30T21:05:20+09:00" },
+    { "grant_id": "G-4", "order_id": "O-10042", "user_id": "U1004", "diamonds": 1200, "granted_at": "2026-11-30T21:05:50+09:00" },
+    { "grant_id": "G-5", "order_id": "O-10061", "user_id": "U1006", "diamonds": 100, "granted_at": "2026-11-10T13:00:15+09:00" },
+    { "grant_id": "G-6", "order_id": "O-10071", "user_id": "U1007", "diamonds": 550, "granted_at": "2026-11-25T22:47:40+09:00" },
+    { "grant_id": "G-7", "order_id": "O-10081", "user_id": "U1008", "diamonds": 550, "granted_at": "2026-11-18T11:00:20+09:00" },
+    { "grant_id": "G-8", "order_id": "O-10081", "user_id": "U1008", "diamonds": -550, "granted_at": "2026-11-26T15:00:10+09:00", "note": "환불 회수" },
+    { "grant_id": "G-9", "order_id": "O-10101", "user_id": "U1010", "diamonds": 300, "granted_at": "2026-11-29T18:20:20+09:00" }
+  ],
+  "mailbox": [
+    { "mail_id": "M-1", "user_id": "U1001", "title": "가을 수확제 참여 보상 (다이아 50개)", "granted_at": "2026-11-05T10:00:00+09:00", "expires_at": "2026-12-05T10:00:00+09:00", "claimed_at": "2026-11-06T21:00:00+09:00" },
+    { "mail_id": "M-2", "user_id": "U1007", "title": "여름 축제 랭킹 보상 (황금 물뿌리개)", "granted_at": "2026-09-20T10:00:00+09:00", "expires_at": "2026-10-20T10:00:00+09:00", "claimed_at": null },
+    { "mail_id": "M-3", "user_id": "U1010", "title": "가을 수확제 참여 보상 (다이아 50개)", "granted_at": "2026-11-05T10:00:00+09:00", "expires_at": "2026-12-05T10:00:00+09:00", "claimed_at": null },
+    { "mail_id": "M-4", "user_id": "U1010", "title": "점검 보상 (에너지 30)", "granted_at": "2026-11-27T12:00:00+09:00", "expires_at": "2026-12-27T12:00:00+09:00", "claimed_at": "2026-11-27T20:00:00+09:00" }
+  ],
+  "events": [
+    { "event_id": "E-AUTUMN", "title": "가을 수확제", "ended_at": "2026-11-04T23:59:00+09:00" },
+    { "event_id": "E-WINTER", "title": "첫눈 축제", "ended_at": "2026-11-28T23:59:00+09:00" }
+  ]
+}

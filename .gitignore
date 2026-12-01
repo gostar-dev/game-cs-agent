@@ -1,0 +1,6 @@
+node_modules/
+.env
+data/runtime.db
+data/logs/
+eval/runs/**/progress.txt
+eval/runs/**/report.html

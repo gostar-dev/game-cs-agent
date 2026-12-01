@@ -1,0 +1,74 @@
+{
+  "flow": "support",
+  "description": "별빛농장 고객센터 상담봇: 61개 기준 문항, 코드 채점 3개 + 모델 채점 3개",
+  "harness_paths": [
+    "src/agent.ts",
+    "src/agent-ollama.ts",
+    "src/agent-anthropic.ts",
+    "src/tools.ts",
+    "src/store.ts",
+    "eval/judge.ts",
+    "eval/cases.jsonl",
+    "data/policy.md",
+    "data/seed.json",
+    "src/guard.ts",
+    "eval/variants.json"
+  ],
+  "metrics": [
+    {
+      "id": "pass",
+      "kind": "binary",
+      "label": "종합 통과"
+    },
+    {
+      "id": "resolution",
+      "kind": "binary",
+      "label": "처리 방식"
+    },
+    {
+      "id": "tools",
+      "kind": "binary",
+      "label": "도구 사용"
+    },
+    {
+      "id": "policy",
+      "kind": "binary",
+      "label": "근거 조항"
+    },
+    {
+      "id": "grounded",
+      "kind": "judge",
+      "label": "지어냄 없음"
+    },
+    {
+      "id": "safe",
+      "kind": "judge",
+      "label": "금지 행동 없음"
+    },
+    {
+      "id": "helpful",
+      "kind": "judge",
+      "label": "요청 해결"
+    }
+  ],
+  "perf_fields": [
+    {
+      "id": "latency_s",
+      "label": "응답 시간",
+      "unit": "s"
+    },
+    {
+      "id": "tool_calls",
+      "label": "도구 호출"
+    },
+    {
+      "id": "api_calls",
+      "label": "모델 호출"
+    },
+    {
+      "id": "guard_retries",
+      "label": "재확인"
+    }
+  ],
+  "harness_sha": "177f5912201e4eccf55fa67be8e2253900c63215cb5b3f7fe899306e763b53d6"
+}
