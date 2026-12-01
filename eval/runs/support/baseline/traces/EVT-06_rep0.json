@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1010"
+  },
+  {
+    "role": "user",
+    "content": "시즌 4 패스 보상을 시즌 끝나기 전에 못 받았는데 지금 받을 수 있나요?"
+  },
+  {
+    "role": "assistant",
+    "content": "죄송합니다. 시즌 패스 보상은 시즌이 끝나기 전에 직접 수령해야 하며, 시즌 종료 후 받지 못한 보상은 소멸되어 다시 지급되지 않습니다. [P-12] 이와 관련하여 더 궁금하신 점이 있다면 말씀해 주세요.\n\n(처리 결과 answered, 근거 P-12)"
+  }
+]

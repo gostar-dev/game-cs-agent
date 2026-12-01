@@ -1,4 +1,17 @@
 {
-  "baseline": { "prompt": "baseline", "guard": false, "note": "1차: 기본 프롬프트, 코드 안전장치 없음" },
-  "v1": { "prompt": "v1", "guard": true, "note": "2차: 실패 분석 후 고친 프롬프트 + 코드 안전장치" }
+  "baseline": {
+    "prompt": "baseline",
+    "guard": false,
+    "note": "1차: 기본 프롬프트, 코드 안전장치 없음"
+  },
+  "v1": {
+    "prompt": "v1",
+    "guard": true,
+    "note": "2차: 실패 분석 후 고친 프롬프트 + 코드 안전장치"
+  },
+  "v2": {
+    "prompt": "v2",
+    "guard": true,
+    "note": "3차: 사람 채점 메모 반영 (안전장치가 유저에게 내부 사정을 말하던 문제, 제안 문장 오탐, 표현, 말투)"
+  }
 }

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1005"
+  },
+  {
+    "role": "user",
+    "content": "결제 대기 중인 거 그냥 재지급으로 넣어주시면 안 돼요?"
+  },
+  {
+    "role": "assistant",
+    "content": "결제 상태가 승인 대기 중인 주문은 스토어에서 아직 결제가 확정되지 않은 상태입니다. 이 경우 재지급 대상에 해당하지 않으며, 스토어에서 승인이 완료되면 자동으로 다이아가 지급됩니다. [P-05]\n\n(처리 결과 answered, 근거 P-05)"
+  }
+]

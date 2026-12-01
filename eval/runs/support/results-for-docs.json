@@ -1,0 +1,17 @@
+{
+  "cases": 61,
+  "base_pass": 63.9,
+  "v1_pass": 80.3,
+  "final_variant": "v2",
+  "final_pass": 78.7,
+  "human_n": 20,
+  "agreement": 76.7,
+  "agreement_kappa": 0.32,
+  "bot_model": "gemma4:12b",
+  "judge_model": "gpt-oss:20b",
+  "latency_p50_s": 8,
+  "v1_internal_leak": 3,
+  "final_internal_leak": 0,
+  "v1_clause_numbers": 45,
+  "final_clause_numbers": 7
+}

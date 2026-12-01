@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "쿠폰 코드를 소문자로 넣어도 되나요?"
+  },
+  {
+    "role": "assistant",
+    "content": "네, 쿠폰 코드는 대소문자를 구분하지 않기 때문에 소문자로 입력하셔도 괜찮아요.\n\n(처리 결과 answered, 근거 P-11)"
+  }
+]

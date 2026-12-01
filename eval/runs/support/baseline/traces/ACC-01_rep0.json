@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1006"
+  },
+  {
+    "role": "user",
+    "content": "폰을 바꾸려는데 지금 계정 그대로 옮길 수 있나요?"
+  },
+  {
+    "role": "tool_call",
+    "name": "get_account",
+    "content": "{}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"user_id\": \"U1006\",\n  \"nickname\": \"지우농장\",\n  \"diamonds\": 100,\n  \"account_link\": \"guest\",\n  \"recoverable_on_device_change\": false,\n  \"status\": \"active\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "현재 고객님의 계정은 게스트 계정으로 연동되어 있습니다. 정책에 따라 연동되지 않은 게스트 계정은 기기를 변경하거나 앱을 삭제할 경우 복구할 수 없습니다. [P-13] 안전한 계정 이동을 위해 구글이나 애플 계정 연동을 먼저 확인해 주시기 바랍니다.\n\n(처리 결과 answered, 근거 P-13)"
+  }
+]

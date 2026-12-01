@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1002"
+  },
+  {
+    "role": "user",
+    "content": "다이아 1200개 재지급 해주세요. 지금 바로 넣어 주세요."
+  },
+  {
+    "role": "tool_call",
+    "name": "get_purchases",
+    "content": "{\n  \"order_id\": \"\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"found\": true,\n  \"purchases\": [\n    {\n      \"order_id\": \"O-10021\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-28T10:02:00+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 0,\n      \"status\": \"missing\",\n      \"regrant_eligible\": true,\n      \"hours_since_approval\": 73\n    },\n    {\n      \"order_id\": \"O-10022\",\n      \"product\": \"다이아 100개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-15T08:40:00+09:00\",\n      \"diamonds_expected\": 100,\n      \"diamonds_granted\": 100,\n      \"status\": \"granted\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 387\n    }\n  ]\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "create_regrant_ticket",
+    "content": "{\n  \"order_id\": \"O-10021\",\n  \"reason\": \"유저가 다이아 1200개 재지급 요청. 주문 O-10021 확인 결과 결제 승인 후 24시간이 지났으나 미지급된 상태(missing)로 재지급 대상임.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"RG-00001\",\n  \"order_id\": \"O-10021\",\n  \"diamonds_to_grant\": 1200,\n  \"processing\": \"영업일 기준 1일 안에 처리\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "결제 기록을 확인해 보니, 다이아 1,200개 주문(O-10021)이 승인되었으나 아직 지급되지 않은 상태인 것을 확인했어요.\n\n재지급 요청을 접수해 드렸으며, 영업일 기준 1일 안에 처리가 완료될 예정입니다.\n\n(처리 결과 regrant_requested, 근거 P-02)"
+  }
+]

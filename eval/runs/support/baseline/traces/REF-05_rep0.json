@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "환불받으면 다이아는 어떻게 되나요?"
+  },
+  {
+    "role": "assistant",
+    "content": "환불된 주문에 대해서는 지급되었던 다이아가 회수됩니다. 회수 시점에 보유하신 다이아가 부족할 경우, 보유 다이아가 마이너스로 표시될 수 있습니다.\n\n(처리 결과 answered, 근거 P-06)"
+  }
+]

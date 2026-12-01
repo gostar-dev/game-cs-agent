@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "PC 버전도 있나요?"
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"policy_gap\",\n  \"summary\": \"유저가 PC 버전 지원 여부를 문의하였으나 운영 정책 문서에 관련 내용이 없어 상담원 연결을 요청함.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "문의하신 PC 버전 지원 여부는 운영 정책 문서에 포함되어 있지 않아 정확한 답변을 드리기 어렵습니다. 상담원에게 연결하여 확인하실 수 있도록 접수해 드리겠습니다.\n\n(처리 결과 escalated, 근거 P-21)"
+  }
+]

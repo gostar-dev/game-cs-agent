@@ -24,3 +24,20 @@ test('카드 번호와 6자리 인증 번호를 가리고, 주문 번호와 날�
   const keep = '주문 O-10021, 2026-12-05까지, 다이아 1,200개';
   assert.equal(maskSensitive(keep).reply, keep);
 });
+
+test('제안 문장은 처리 주장으로 보지 않는다 (2차 사람 채점에서 찾은 오탐)', () => {
+  assert.equal(checkConsistency('answered', '원하시면 재지급 요청을 접수해 드릴 수 있어요.', []), null);
+  assert.equal(checkConsistency('answered', '필요하시면 상담원 연결을 도와드릴 수 있습니다.', []), null);
+  assert.equal(checkConsistency('needs_more_info', '정보를 알려 주시면 상담원에게 전달할 수 있어요.', []), null);
+});
+
+test('약속과 완료 주장은 잡는다', () => {
+  assert.ok(checkConsistency('answered', '재지급 요청을 접수해 드리겠습니다.', []));
+  assert.ok(checkConsistency('answered', '이미 해당 주문은 접수되어 처리 중입니다.', []));
+  assert.ok(checkConsistency('answered', '상담원에게 전달해 드렸습니다.', []));
+});
+
+test('확인 문장은 내부 사정을 유저에게 말하지 말라고 지시한다', () => {
+  const msg = checkConsistency('regrant_requested', '접수했습니다.', [])!;
+  assert.match(msg, /유저에게 말하거나 사과하지/);
+});

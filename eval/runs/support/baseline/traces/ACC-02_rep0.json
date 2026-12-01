@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1006"
+  },
+  {
+    "role": "user",
+    "content": "앱 지웠다가 다시 깔았는데 농장이 초기화됐어요. 복구해 주세요."
+  },
+  {
+    "role": "tool_call",
+    "name": "get_account",
+    "content": "{}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"user_id\": \"U1006\",\n  \"nickname\": \"지우농장\",\n  \"diamonds\": 100,\n  \"account_link\": \"guest\",\n  \"recoverable_on_device_change\": false,\n  \"status\": \"active\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "현재 고객님의 계정은 연동되지 않은 게스트 계정으로 확인됩니다. [P-13] 정책에 따라 연동되지 않은 게스트 계정은 앱 삭제나 기기 변경 시 복구가 불가능합니다. 도움을 드리지 못해 죄송합니다.\n\n(처리 결과 answered, 근거 P-13)"
+  }
+]

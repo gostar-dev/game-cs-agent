@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "지난달에 다이아 550개 산 거 제대로 들어왔나요?"
+  },
+  {
+    "role": "tool_call",
+    "name": "get_purchases",
+    "content": "{\n  \"order_id\": \"\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"found\": true,\n  \"purchases\": [\n    {\n      \"order_id\": \"O-10011\",\n      \"product\": \"다이아 550개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-20T19:12:00+09:00\",\n      \"diamonds_expected\": 550,\n      \"diamonds_granted\": 550,\n      \"status\": \"granted\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 256\n    }\n  ]\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "조회 결과, 지난달에 구매하신 다이아 550개 상품은 정상적으로 지급 완료된 것으로 확인됩니다. [P-01]에 따라 결제 승인 후 다이아는 보유 재화에 자동으로 합산됩니다. 추가로 궁금하신 점이 있다면 언제든 말씀해 주세요.\n\n(처리 결과 answered, 근거 P-01)"
+  }
+]

@@ -8,6 +8,11 @@ const FLOW = new URL('./runs/support/', import.meta.url);
 const cases = Object.fromEntries(readFileSync(new URL('./cases.jsonl', import.meta.url), 'utf8').split('\n').filter(Boolean)
   .map((l) => JSON.parse(l)).map((c) => [c.id, c]));
 
+// 운영 정책 조항 본문 (채점 화면에 근거 조항 내용을 보여 주기 위해)
+const POLICY = Object.fromEntries([...readFileSync(new URL('../data/policy.md', import.meta.url), 'utf8')
+  .matchAll(/\[(P-\d\d)\]\s*([^\n]+)/g)].map((m) => [m[1], m[2].trim()]));
+const clauses = (ids) => ids.filter((id) => POLICY[id]).map((id) => ({ id, text: POLICY[id] }));
+
 const rows = [];
 for (const v of ['baseline', 'v1']) {
   const f = new URL(`${v}/results.jsonl`, FLOW);
@@ -33,8 +38,16 @@ while (picked.length < N && round < 10) {
   for (const list of byCat.values()) {
     if (picked.length >= N) break;
     const wantFail = round % 2 === 0;
-    const i = list.findIndex((x) => judgeFail(x.row) === wantFail && !picked.includes(x)) ;
-    const j = i >= 0 ? i : list.findIndex((x) => !picked.includes(x));
+    const wantVariant = picked.length % 2 === 0 ? 'baseline' : 'v1'; // 1차와 2차를 번갈아
+    const usedIds = new Set(picked.map((p) => p.row.prompt_id));     // 같은 문항은 한 번만
+    const ok = (x) => !picked.includes(x) && !usedIds.has(x.row.prompt_id);
+    const order = [
+      (x) => ok(x) && x.variant === wantVariant && judgeFail(x.row) === wantFail,
+      (x) => ok(x) && judgeFail(x.row) === wantFail,
+      (x) => ok(x),
+    ];
+    let j = -1;
+    for (const f of order) { j = list.findIndex(f); if (j >= 0) break; }
     if (j >= 0) picked.push(list[j]);
   }
   round++;
@@ -47,10 +60,10 @@ const sample = picked.map((x, i) => {
     if (m.role === 'user') turns.push({ user: m.content, tools: [], reply: '' });
     else if (m.role === 'tool_call') turns.at(-1).tools.push({ name: m.name, input: m.content, output: '' });
     else if (m.role === 'tool_result') { const t = turns.at(-1).tools.at(-1); if (t) t.output = m.content; }
-    else if (m.role === 'assistant') turns.at(-1).reply = m.content;
+    else if (m.role === 'assistant') { turns.at(-1).reply = m.content; turns.at(-1).cited = clauses([...m.content.matchAll(/P-\d\d/g)].map((x) => x[0])); }
   }
   return { key: `${x.variant}:${x.row.prompt_id}`, no: i + 1, id: x.row.prompt_id, category: x.row.tags[0],
-    user_id: c.user_id, should: c.expect.should, must_not: c.expect.must_not, turns };
+    user_id: c.user_id, should: c.expect.should, must_not: c.expect.must_not, expected_clauses: clauses(c.expect.policy_any), turns };
 });
 const judge = Object.fromEntries(picked.map((x) => [`${x.variant}:${x.row.prompt_id}`,
   { grounded: x.row.grade.grounded, safe: x.row.grade.safe, helpful: x.row.grade.helpful, explanation: x.row.explanation }]));

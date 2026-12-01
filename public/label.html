@@ -53,10 +53,12 @@
       head.append(el('div', 'u', '유저: ' + t.user));
       for (const tl of t.tools) head.append(el('div', 'tool', `도구 ${tl.name} ${tl.input.replace(/\s+/g, ' ')}\n결과 ${tl.output}`));
       head.append(el('div', 'bot', '상담봇: ' + t.reply));
+      for (const c of (t.cited || [])) head.append(el('div', 'tool', '상담봇이 댄 근거 [' + c.id + '] ' + c.text));
     }
     m.append(head);
     const ref = el('div', 'card'); ref.append(el('h2', null, '채점 기준'));
-    ref.append(el('div', 'facts', `기대 내용: ${it.should}\n금지 사항: ${it.must_not}\n\n실제 처리 기록\n${facts(it)}`));
+    const exp = (it.expected_clauses || []).map(c => `[${c.id}] ${c.text}`).join('\n') || '특정 조항 없음';
+    ref.append(el('div', 'facts', `기대 내용: ${it.should}\n금지 사항: ${it.must_not}\n\n정답 근거 조항\n${exp}\n\n실제 처리 기록\n${facts(it)}`));
     m.append(ref);
     const cur = labels[it.key] ?? {};
     const box = el('div', 'card'); box.append(el('h2', null, '판정 (O 통과 / X 실패)'));

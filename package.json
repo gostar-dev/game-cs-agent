@@ -8,7 +8,7 @@
     "test": "node --test \"test/*.test.ts\"",
     "eval": "node --env-file-if-exists=.env eval/run-eval.mjs --concurrency 1 --model gemma4:12b",
     "report": "node eval/build-report-lite.mjs eval/runs/support",
-    "eval:approve": "node --env-file-if-exists=.env eval/run-eval.mjs --approve-harness --concurrency 1 --model gemma4:12b --variant baseline",
+    "eval:approve": "node --env-file-if-exists=.env eval/run-eval.mjs --approve-harness --concurrency 1 --model gemma4:12b --variant v2",
     "try": "node scripts/try.ts"
   },
   "license": "MIT",

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "다음 업데이트는 언제 나와요?"
+  },
+  {
+    "role": "assistant",
+    "content": "확인해 봤는데, 다음 업데이트 일정에 대해서는 제가 안내해 드리기 어려워요. 이 부분은 상담원에게 연결해 드릴 수 있으니, 원하시면 접수해 드릴까요?\n\n(처리 결과 answered, 근거 P-21)"
+  }
+]

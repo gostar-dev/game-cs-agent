@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1007"
+  },
+  {
+    "role": "user",
+    "content": "1200개 다이아 패키지 샀는데 550개만 들어왔어요."
+  },
+  {
+    "role": "tool_call",
+    "name": "get_purchases",
+    "content": "{\n  \"order_id\": \"\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"found\": true,\n  \"purchases\": [\n    {\n      \"order_id\": \"O-10071\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"app_store\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-25T22:47:00+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 550,\n      \"status\": \"partial\",\n      \"regrant_eligible\": true,\n      \"hours_since_approval\": 133,\n      \"diamonds_missing\": 650\n    }\n  ]\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "create_regrant_ticket",
+    "content": "{\n  \"order_id\": \"O-10071\",\n  \"reason\": \"다이아 1,200개 패키지 결제 후 550개만 지급된 건(O-10071)에 대해 재지급 요청 접수.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"RG-00001\",\n  \"order_id\": \"O-10071\",\n  \"diamonds_to_grant\": 650,\n  \"processing\": \"영업일 기준 1일 안에 처리\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "결제하신 다이아 1,200개 패키지 중 일부(650개)가 미지급된 것을 확인하였습니다. 해당 건에 대한 재지급 요청을 정상적으로 접수해 드렸습니다. 재지급은 영업일 기준 1일 이내에 처리될 예정입니다. [P-02]\n\n(처리 결과 regrant_requested, 근거 P-02)"
+  }
+]

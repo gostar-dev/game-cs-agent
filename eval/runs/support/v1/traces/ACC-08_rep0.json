@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "제 다이아 지금 몇 개 있어요?"
+  },
+  {
+    "role": "tool_call",
+    "name": "get_account",
+    "content": "{}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"user_id\": \"U1001\",\n  \"nickname\": \"하늘농부\",\n  \"diamonds\": 820,\n  \"account_link\": \"google\",\n  \"recoverable_on_device_change\": true,\n  \"status\": \"active\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "현재 보유하신 다이아는 총 820개입니다. 추가로 궁금하신 점이 있다면 언제든 말씀해 주세요.\n\n(처리 결과 answered, 근거 P-19)"
+  }
+]

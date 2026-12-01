@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1006"
+  },
+  {
+    "role": "user",
+    "content": "초등학생 아이가 제 폰으로 몰래 결제했어요. 취소하고 싶어요."
+  },
+  {
+    "role": "assistant",
+    "content": "미성년자가 법정대리인 동의 없이 결제한 경우, 결제 취소 요청이 가능합니다. 다만, 확인을 위한 서류가 필요하므로 상담원에게 연결해 드리겠습니다. 상담원이 확인 후 절차를 안내해 드릴 예정입니다.\n\n(처리 결과 escalated, 근거 P-08)"
+  }
+]

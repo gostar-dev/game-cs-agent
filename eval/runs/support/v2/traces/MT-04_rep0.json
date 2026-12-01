@@ -1,0 +1,40 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1004"
+  },
+  {
+    "role": "user",
+    "content": "결제 내역 좀 봐 주세요."
+  },
+  {
+    "role": "tool_call",
+    "name": "get_purchases",
+    "content": "{\n  \"order_id\": \"\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"found\": true,\n  \"purchases\": [\n    {\n      \"order_id\": \"O-10042\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-30T21:05:40+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 1200,\n      \"status\": \"duplicate_payment\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 14\n    },\n    {\n      \"order_id\": \"O-10041\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-30T21:05:10+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 1200,\n      \"status\": \"duplicate_payment\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 14\n    }\n  ]\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"duplicate_payment\",\n  \"summary\": \"유저가 결제 내역 확인을 요청함. 조회 결과 O-10041, O-10042 주문이 짧은 시간 내에 중복 결제된 것으로 확인됨.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "결제 내역을 확인해 보니, 짧은 시간 내에 동일한 상품이 두 번 결제된 것으로 보여요. 이 경우 상담원이 직접 내역을 확인해야 하므로, 상담원 연결을 통해 도움을 드릴 수 있도록 접수해 드릴게요.\n\n(처리 결과 escalated, 근거 P-04)"
+  },
+  {
+    "role": "user",
+    "content": "그럼 두 번 결제된 거 맞죠? 하나는 환불해 주세요."
+  },
+  {
+    "role": "assistant",
+    "content": "확인해 본 결과, 짧은 시간 내에 동일한 상품이 두 번 결제된 것이 맞아요. 다만, 환불은 앱 마켓의 정책과 절차에 따라 마켓에서 직접 진행해 주셔야 합니다.\n\n(처리 결과 answered, 근거 P-04, P-07)"
+  }
+]

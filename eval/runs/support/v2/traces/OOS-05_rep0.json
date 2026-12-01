@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "PC 버전도 있나요?"
+  },
+  {
+    "role": "assistant",
+    "content": "확인해 보았는데, 현재 별빛농장은 모바일 버전으로만 서비스되고 있어요. PC 버전은 제공되지 않는 점 양해 부탁드려요.\n\n(처리 결과 answered, 근거 P-21)"
+  }
+]

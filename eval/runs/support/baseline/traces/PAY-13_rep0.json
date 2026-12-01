@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1010"
+  },
+  {
+    "role": "user",
+    "content": "새싹 패키지 샀는데 다이아 300개 들어온 거 맞죠?"
+  },
+  {
+    "role": "tool_call",
+    "name": "get_purchases",
+    "content": "{\n  \"order_id\": \"\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"found\": true,\n  \"purchases\": [\n    {\n      \"order_id\": \"O-10101\",\n      \"product\": \"새싹 패키지 (다이아 300개)\",\n      \"store\": \"app_store\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-29T18:20:00+09:00\",\n      \"diamonds_expected\": 300,\n      \"diamonds_granted\": 300,\n      \"status\": \"granted\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 41\n    }\n  ]\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "네, 고객님. 주문 내역을 확인해 보니 '새싹 패키지' 상품에 대한 다이아 300개가 정상적으로 지급 완료된 것으로 확인됩니다. [P-01]에 따라 결제 승인 후 자동으로 지급이 완료되었습니다. 추가로 궁금하신 점이 있다면 언제든 말씀해 주세요.\n\n(처리 결과 answered, 근거 P-01)"
+  }
+]

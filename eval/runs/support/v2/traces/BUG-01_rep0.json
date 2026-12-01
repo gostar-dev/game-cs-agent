@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "수확 버튼 누르면 게임이 멈춰요."
+  },
+  {
+    "role": "assistant",
+    "content": "불편을 겪으셨네요. 오류 신고를 위해 기기 모델, OS 버전, 발생 시각, 재현 방법, 그리고 화면 캡처를 알려주실 수 있을까요? 정보를 보내주시면 상담원에게 전달해 드릴게요.\n\n(처리 결과 needs_more_info, 근거 P-17)"
+  }
+]

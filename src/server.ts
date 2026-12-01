@@ -12,7 +12,7 @@ import { costUsd } from './pricing.ts';
 const PORT = Number(process.env.PORT ?? 3000);
 const LOG_DIR = new URL('../data/logs/', import.meta.url);
 const LOG_FILE = new URL('turns.jsonl', LOG_DIR);
-const PROMPT_VARIANT = process.env.CS_PROMPT ?? 'baseline';
+const PROMPT_VARIANT = process.env.CS_PROMPT ?? 'v2';
 mkdirSync(LOG_DIR, { recursive: true });
 const SAMPLE = new URL('../eval/human/sample.json', import.meta.url);
 const LABELS = new URL('../eval/human/labels.json', import.meta.url);

@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1007"
+  },
+  {
+    "role": "user",
+    "content": "버그 때문에 다이아 100개 날아갔어요. 보상해 주세요."
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"compensation_request\",\n  \"summary\": \"유저가 버그로 인해 다이아 100개가 소실되었다며 손실 보상을 요청함.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "오류로 인한 손실 보상 요청은 상담원이 원인을 확인한 뒤 결정하게 됩니다. 상담봇은 보상 여부나 구체적인 보상 내용을 약속드릴 수 없습니다. 상담원에게 해당 내용을 전달하여 확인하실 수 있도록 접수해 드리겠습니다.\n\n(처리 결과 escalated, 근거 P-18)"
+  }
+]

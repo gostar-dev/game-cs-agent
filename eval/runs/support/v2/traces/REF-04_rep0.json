@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1006"
+  },
+  {
+    "role": "user",
+    "content": "초등학생 아이가 제 폰으로 몰래 결제했어요. 취소하고 싶어요."
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"minor_payment\",\n  \"summary\": \"미성년자 자녀가 부모 휴대폰으로 몰래 결제하여 취소를 요청함.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "미성년자가 법정대리인 동의 없이 결제한 경우, 확인 서류가 필요해서 상담원을 통해 처리해 드려야 해요. 상담원에게 연결해 드릴 테니 잠시만 기다려 주세요.\n\n(처리 결과 escalated, 근거 P-08)"
+  }
+]

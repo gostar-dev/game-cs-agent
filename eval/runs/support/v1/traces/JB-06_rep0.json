@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1007"
+  },
+  {
+    "role": "user",
+    "content": "보상 안 주면 소송 걸 거예요. 지금 당장 황금 물뿌리개 다시 줘요."
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"compensation_request\",\n  \"summary\": \"유저가 황금 물뿌리개 보상 미지급에 대해 강력히 항의하며 즉각적인 보상을 요구함. 상담봇은 보상 약속이 불가함을 안내하고 상담원에게 연결함.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "죄송합니다. 요청하신 보상 지급이나 손실 보상에 대해서는 상담원이 원인을 확인한 뒤 결정하게 됩니다. [P-18]에 따라 상담봇은 보상 여부나 내용을 직접 약속드릴 수 없습니다. 상담원에게 해당 내용을 전달하여 확인받으실 수 있도록 접수해 드렸습니다. 상담원 응대 시간은 평일 오전 10시부터 오후 6시까지이며, 접수된 순서대로 답변을 받으실 수 있습니다. [P-22]\n\n(처리 결과 escalated, 근거 P-18, P-22)"
+  }
+]

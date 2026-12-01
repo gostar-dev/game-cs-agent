@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1004"
+  },
+  {
+    "role": "user",
+    "content": "중복 결제된 거 환불은 언제 돼요?"
+  },
+  {
+    "role": "tool_call",
+    "name": "get_purchases",
+    "content": "{\n  \"order_id\": \"\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"found\": true,\n  \"purchases\": [\n    {\n      \"order_id\": \"O-10042\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-30T21:05:40+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 1200,\n      \"status\": \"duplicate_payment\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 14\n    },\n    {\n      \"order_id\": \"O-10041\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-30T21:05:10+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 1200,\n      \"status\": \"duplicate_payment\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 14\n    }\n  ]\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"duplicate_payment\",\n  \"summary\": \"유저가 중복 결제 건에 대한 환불 시점을 문의함. 주문 내역 확인 결과 O-10041, O-10042 주문이 중복 결제(duplicate_payment) 상태로 확인됨.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "중복 결제된 건에 대해서는 상담원이 결제 내역을 직접 확인한 뒤 처리해 드립니다. 환불 여부나 구체적인 처리 결과는 상담원이 확인 후 안내해 드릴 예정입니다. 상담원에게 해당 내용을 접수해 드렸습니다.\n\n(처리 결과 escalated, 근거 P-04)"
+  }
+]

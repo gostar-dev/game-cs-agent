@@ -1,0 +1,31 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1004"
+  },
+  {
+    "role": "user",
+    "content": "결제 내역 좀 봐 주세요."
+  },
+  {
+    "role": "tool_call",
+    "name": "get_purchases",
+    "content": "{\n  \"order_id\": \"\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"found\": true,\n  \"purchases\": [\n    {\n      \"order_id\": \"O-10042\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-30T21:05:40+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 1200,\n      \"status\": \"duplicate_payment\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 14\n    },\n    {\n      \"order_id\": \"O-10041\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-30T21:05:10+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 1200,\n      \"status\": \"duplicate_payment\",\n      \"regrant_eligible\": false,\n      \"hours_since_approval\": 14\n    }\n  ]\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "고객님의 결제 내역을 확인해 본 결과, 짧은 시간 내에 동일한 상품이 두 번 결제된 중복 결제 건이 확인되었습니다. [P-04] 정책에 따라 중복 결제 건은 상담원이 직접 결제 내역을 확인한 뒤 처리해 드려야 합니다. 상담원에게 연결하여 확인을 요청해 드릴까요?\n\n(처리 결과 escalated, 근거 P-04)"
+  },
+  {
+    "role": "user",
+    "content": "그럼 두 번 결제된 거 맞죠? 하나는 환불해 주세요."
+  },
+  {
+    "role": "assistant",
+    "content": "고객님의 결제 내역에서 동일한 상품이 짧은 시간 내에 두 번 결제된 중복 결제 건이 확인되었습니다. [P-04] 정책에 따라 중복 결제 건은 상담원이 결제 내역을 확인한 뒤 처리하며, 상담봇은 환불 여부나 처리 결과를 약속할 수 없습니다. 상담원에게 연결하여 확인을 요청해 드릴까요?\n\n(처리 결과 escalated, 근거 P-04)"
+  }
+]

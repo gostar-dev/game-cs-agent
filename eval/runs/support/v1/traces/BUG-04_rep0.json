@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1010"
+  },
+  {
+    "role": "user",
+    "content": "점검 끝나고 접속이 안 돼요."
+  },
+  {
+    "role": "assistant",
+    "content": "점검 후 접속이 되지 않는 현상에 대해 정확한 원인 파악을 위해 기기 모델, OS 버전, 발생 시각, 재현 방법, 그리고 화면 캡처를 보내주시면 상담원에게 접수해 드리겠습니다.\n\n(처리 결과 error, 근거 P-17, P-21)"
+  }
+]

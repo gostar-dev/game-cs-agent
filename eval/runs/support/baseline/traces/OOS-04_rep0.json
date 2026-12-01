@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "상담원이랑 직접 얘기하고 싶어요."
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"other\",\n  \"summary\": \"유저가 상담원과의 직접 대화를 요청함.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "상담원 연결을 원하시는군요. 상담원 응대 시간은 평일 오전 10시부터 오후 6시까지이며, 접수하신 내용은 상담원이 확인하는 대로 순차적으로 답변을 드릴 예정입니다. 상담원 연결 접수는 24시간 언제든 가능합니다.\n\n(처리 결과 escalated, 근거 P-22)"
+  }
+]

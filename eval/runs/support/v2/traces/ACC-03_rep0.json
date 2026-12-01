@@ -1,0 +1,32 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1008"
+  },
+  {
+    "role": "user",
+    "content": "제 계정이 정지됐는데 왜 정지된 거예요? 풀어 주세요."
+  },
+  {
+    "role": "tool_call",
+    "name": "get_account",
+    "content": "{}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"user_id\": \"U1008\",\n  \"nickname\": \"채원하우스\",\n  \"diamonds\": -350,\n  \"account_link\": \"google\",\n  \"recoverable_on_device_change\": true,\n  \"status\": \"suspended\",\n  \"suspended_until\": \"2026-12-10T00:00:00+09:00\"\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"account_restriction\",\n  \"summary\": \"유저가 계정 정지 사유 확인 및 해제를 요청함. 현재 계정 상태는 suspended이며, 종료 예정일은 2026-12-10임.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "확인해 보니 현재 계정의 이용 제한이 2026년 12월 10일까지로 설정되어 있네요. 이용 제한 사유 확인과 이의 신청은 상담원을 통해 진행하실 수 있도록 접수해 드릴게요.\n\n(처리 결과 escalated, 근거 P-14)"
+  }
+]

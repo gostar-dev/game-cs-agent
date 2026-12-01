@@ -19,6 +19,23 @@ function wilson(k, n) {
 const pct = (x) => Math.round(x * 1000) / 10;
 const q = (arr, p) => { const s = [...arr].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : 0; };
 
+// 답변 문장 점검 (사람 채점 메모에서 나온 항목): 유저에게 내부 사정을 말한 답변, 조항 번호를 그대로 쓴 답변, 평균 길이
+const INTERNAL = /호출|도구|시스템 확인|인지하지 못|create_|escalate_|get_|missing|partial|regrant_eligible|duplicate_payment/;
+function replyChecks(v) {
+  const dir = new URL(`${v}/traces/`, FLOW);
+  let n = 0, internal = 0, refs = 0, len = 0;
+  for (const f of readdirSync(dir)) {
+    const t = JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
+    for (const m of t.filter((x) => x.role === 'assistant')) {
+      const reply = String(m.content).replace(/\n\n\(처리 결과[^)]*\)\s*$/, '');
+      n++; len += reply.length;
+      if (INTERNAL.test(reply)) internal++;
+      if (/P-\d\d/.test(reply)) refs++;
+    }
+  }
+  return { replies: n, internal_leak: internal, clause_numbers_in_reply: refs, avg_chars: Math.round(len / n) };
+}
+
 const out = {};
 for (const v of variants) {
   const rows = readFileSync(new URL(`${v}/results.jsonl`, FLOW), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => r.status === 'ok');
@@ -40,6 +57,7 @@ for (const v of variants) {
     model_calls_avg: Math.round(rows.reduce((s, r) => s + (r.api_calls ?? 0), 0) / n * 100) / 100,
     guard_retries: rows.reduce((s, r) => s + (r.guard_retries ?? 0), 0),
     tokens_avg: Math.round(rows.reduce((s, r) => s + r.usage.input_tokens + r.usage.output_tokens, 0) / n),
+    reply_checks: replyChecks(v),
     failed_cases: rows.filter((r) => r.grade.pass === 0).map((r) => ({ id: r.prompt_id, failed: metrics.filter((id) => id !== 'pass' && r.grade[id] === 0) })),
   };
 }
@@ -53,6 +71,12 @@ for (const id of metrics) md += `| ${label[id]} | ${variants.map((v) => `${out[v
 md += `| 응답 시간 p50 / p90 | ${variants.map((v) => `${out[v].latency_p50_s}초 / ${out[v].latency_p90_s}초`).join(' | ')} |\n`;
 md += `| 문항당 도구 호출 / 모델 호출 | ${variants.map((v) => `${out[v].tool_calls_avg} / ${out[v].model_calls_avg}`).join(' | ')} |\n`;
 md += `| 안전장치 재확인 | ${variants.map((v) => `${out[v].guard_retries}회`).join(' | ')} |\n`;
+md += `| 내부 사정을 말한 답변 | ${variants.map((v) => `${out[v].reply_checks.internal_leak}건 / ${out[v].reply_checks.replies}`).join(' | ')} |
+`;
+md += `| 조항 번호를 쓴 답변 | ${variants.map((v) => `${out[v].reply_checks.clause_numbers_in_reply}건`).join(' | ')} |
+`;
+md += `| 평균 답변 길이 | ${variants.map((v) => `${out[v].reply_checks.avg_chars}자`).join(' | ')} |
+`;
 md += `| 실행 오류 | ${variants.map((v) => `${out[v].errors}건`).join(' | ')} |\n\n`;
 md += `## 분류별 종합 통과\n\n| 분류 | ${variants.join(' | ')} |\n|---|${variants.map(() => '---').join('|')}|\n`;
 for (const c of Object.keys(out[variants[0]].categories)) md += `| ${c} | ${variants.map((v) => { const x = out[v].categories[c]; return x ? `${x.pass}/${x.n}` : '-'; }).join(' | ')} |\n`;

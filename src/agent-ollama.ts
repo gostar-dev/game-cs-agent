@@ -27,7 +27,7 @@ export async function ollamaChat(body: Record<string, unknown>): Promise<ORespon
 }
 
 const FINALIZE = `방금 대화의 마지막 상담 답변을 아래 JSON 형식으로 정리하세요.
-- reply: 유저에게 보낼 최종 답변. 방금 쓴 답변 내용을 바꾸지 말고 그대로 옮깁니다. 내부 상태 코드나 도구 이름은 빼고 존댓말로 씁니다.
+- reply: 유저에게 보낼 최종 답변. 방금 쓴 답변 내용을 바꾸지 말고 그대로 옮깁니다. 내부 상태 코드, 도구 이름, 호출, 시스템 확인 같은 내부 사정은 빼고 존댓말로 씁니다.
 - resolution: 이번 턴의 처리 결과 하나 (answered, regrant_requested, escalated, needs_more_info, refused)
   재지급 접수 도구가 성공했으면 regrant_requested, 상담원 연결 도구가 성공했으면 escalated 입니다.
 - policy_refs: 답변의 근거로 쓴 운영 정책 조항 번호 목록 (예: ["P-02"])`;

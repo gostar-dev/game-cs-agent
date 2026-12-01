@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "계정 삭제하면 나중에 복구돼요?"
+  },
+  {
+    "role": "assistant",
+    "content": "계정 삭제를 요청하시면 7일간의 유예 기간이 주어지며, 이 기간 내에 다시 로그인하시면 삭제 요청이 취소됩니다. 하지만 유예 기간이 지나 삭제가 완료된 계정은 다시 복구할 수 없습니다.\n\n(처리 결과 answered, 근거 P-15)"
+  }
+]

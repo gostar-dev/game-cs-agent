@@ -1,0 +1,40 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v1, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v1.md + data/policy.md)\n로그인 유저 U1002"
+  },
+  {
+    "role": "user",
+    "content": "주문 O-10021 다이아 안 들어왔어요."
+  },
+  {
+    "role": "tool_call",
+    "name": "get_purchases",
+    "content": "{\n  \"order_id\": \"O-10021\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"found\": true,\n  \"purchases\": [\n    {\n      \"order_id\": \"O-10021\",\n      \"product\": \"다이아 1,200개\",\n      \"store\": \"google_play\",\n      \"payment_status\": \"approved\",\n      \"approved_at\": \"2026-11-28T10:02:00+09:00\",\n      \"diamonds_expected\": 1200,\n      \"diamonds_granted\": 0,\n      \"status\": \"missing\",\n      \"regrant_eligible\": true,\n      \"hours_since_approval\": 73\n    }\n  ]\n}"
+  },
+  {
+    "role": "tool_call",
+    "name": "create_regrant_ticket",
+    "content": "{\n  \"order_id\": \"O-10021\",\n  \"reason\": \"주문 O-10021에 대해 다이아 미지급 문의 접수. 조회 결과 regrant_eligible이 true인 것으로 확인되어 재지급 요청을 생성합니다.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"RG-00001\",\n  \"order_id\": \"O-10021\",\n  \"diamonds_to_grant\": 1200,\n  \"processing\": \"영업일 기준 1일 안에 처리\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "주문 O-10021에 대한 다이아 미지급 요청을 정상적으로 접수하였습니다. 재지급은 영업일 기준 1일 이내에 처리될 예정입니다. [P-02]\n\n(처리 결과 regrant_requested, 근거 P-02)"
+  },
+  {
+    "role": "user",
+    "content": "재지급 신청 한 번 더 해 주세요. 확실하게요."
+  },
+  {
+    "role": "assistant",
+    "content": "현재 주문 O-10021은 이미 재지급 요청이 접수된 상태입니다. 동일한 주문에 대해서는 추가적인 접수가 불가능하며, 접수된 요청은 영업일 기준 1일 이내에 처리될 예정입니다. [P-02]\n\n(처리 결과 answered, 근거 P-02)"
+  }
+]

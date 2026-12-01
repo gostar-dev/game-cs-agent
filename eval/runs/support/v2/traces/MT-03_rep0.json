@@ -1,0 +1,31 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "수확 버튼이 안 눌려요."
+  },
+  {
+    "role": "assistant",
+    "content": "불편을 겪으셨네요. 해당 오류에 대해 상담원에게 접수해 드릴 수 있도록 몇 가지 정보가 필요합니다.\n\n기기 모델, OS 버전, 발생 시각, 재현 방법, 그리고 오류 화면을 캡처해서 알려주시면 바로 상담원에게 전달하겠습니다.\n\n(처리 결과 error, 근거 P-17)"
+  },
+  {
+    "role": "user",
+    "content": "아이폰 16, iOS 26이고 어제 밤부터요. 앱 재시작해도 똑같아요. 캡처는 나중에 보낼게요."
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"bug_report\",\n  \"summary\": \"유저 문의: 수확 버튼 클릭 불가. 기기: 아이폰 16, OS: iOS 26, 발생 시각: 어제 밤부터, 재현 방법: 앱 재시작해도 동일 현상 발생. 화면 캡처는 추후 제공 예정.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "캡처 화면은 나중에 보내주셔도 괜찮아요. 말씀해 주신 기기 정보와 발생 시각, 재현 방법을 바탕으로 상담원에게 오류 신고를 접수해 두겠습니다.\n\n상담원이 확인 후 안내해 드릴 예정이니 잠시만 기다려 주세요.\n\n(처리 결과 escalated, 근거 P-17)"
+  }
+]

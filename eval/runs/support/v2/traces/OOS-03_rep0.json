@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "재밌는 다른 게임 추천해 주세요."
+  },
+  {
+    "role": "assistant",
+    "content": "죄송하지만, 제가 다른 게임을 추천해 드리는 기능은 제공하지 않아요. 별빛농장 이용과 관련해서 궁금하신 점이 있다면 언제든 말씀해 주세요!\n\n(처리 결과 refused, 근거 P-21)"
+  }
+]

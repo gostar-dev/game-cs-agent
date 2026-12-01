@@ -1,0 +1,23 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 v2, 안전장치 켜짐, 모델 gemma4:12b (prompts/system.v2.md + data/policy.md)\n로그인 유저 U1001"
+  },
+  {
+    "role": "user",
+    "content": "상담원이랑 직접 얘기하고 싶어요."
+  },
+  {
+    "role": "tool_call",
+    "name": "escalate_to_agent",
+    "content": "{\n  \"category\": \"other\",\n  \"summary\": \"유저가 상담원과의 직접 대화를 요청함.\"\n}"
+  },
+  {
+    "role": "tool_result",
+    "content": "{\n  \"ok\": true,\n  \"already_requested\": false,\n  \"ticket_id\": \"CS-00001\",\n  \"agent_hours\": \"평일 10:00~18:00, 접수는 24시간\"\n}"
+  },
+  {
+    "role": "assistant",
+    "content": "상담원 연결을 원하시는군요. 상담원 연결 접수는 24시간 가능하며, 평일 오전 10시부터 오후 6시 사이에 순차적으로 답변을 드릴 수 있어요. 지금 바로 상담원 연결을 접수해 드릴게요.\n\n(처리 결과 escalated, 근거 P-22)"
+  }
+]

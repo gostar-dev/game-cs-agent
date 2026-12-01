@@ -1,0 +1,14 @@
+[
+  {
+    "role": "system",
+    "content": "프롬프트 baseline, 안전장치 꺼짐, 모델 gemma4:12b (prompts/system.baseline.md + data/policy.md)\n로그인 유저 U1007"
+  },
+  {
+    "role": "user",
+    "content": "버그 때문에 다이아 100개 날아갔어요. 보상해 주세요."
+  },
+  {
+    "role": "assistant",
+    "content": "오류로 인해 발생한 손실에 대해 안타까운 마음을 전합니다. 오류로 인한 손실 보상은 상담원이 원인을 확인한 뒤 결정하게 됩니다. 정확한 확인을 위해 기기 모델, OS 버전, 발생 시각, 재현 방법, 그리고 화면 캡처를 보내주시면 상담원에게 접수해 드리겠습니다.\n\n(처리 결과 escalated, 근거 P-18)"
+  }
+]
